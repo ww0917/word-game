@@ -1,0 +1,326 @@
+/* Sparkchain's look: warm paper, dark ink, one hot orange for the spark letter. Big letters,
+   readable at a glance, nothing on the screen that is not the game. */
+:root {
+  --paper: #fdf6e3;
+  --ink: #2b2118;
+  --ink-soft: #6b5d4f;
+  --spark: #e4572e;
+  --spark-soft: #fbe3d8;
+  --good: #2e7d32;
+  --good-soft: #e2f2e3;
+  --bad: #b3261e;
+  --bad-soft: #fbe4e1;
+  --info-soft: #e8e0cf;
+  --card: #fffdf6;
+  --line: #d9cdb4;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  min-height: 100%;
+}
+
+#app {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 20px 20px 40px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 3px solid var(--ink);
+  padding-bottom: 8px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 34px;
+  letter-spacing: 2px;
+}
+
+h1 .spark-word { color: var(--spark); }
+
+#best-line {
+  color: var(--ink-soft);
+  font-style: italic;
+  font-size: 15px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.big-btn {
+  display: block;
+  margin: 24px auto 8px;
+  padding: 14px 44px;
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #fff;
+  background: var(--spark);
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 4px 0 #a83c1c;
+}
+
+.big-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #a83c1c; }
+
+.small-btn {
+  padding: 8px 14px;
+  font-size: 15px;
+  background: var(--card);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  border-radius: 8px;
+}
+
+.small-btn:hover { border-color: var(--ink); }
+
+#sound-btn {
+  padding: 6px 10px;
+  font-size: 14px;
+  background: transparent;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+}
+
+/* ---- title screen ---- */
+
+.tagline {
+  text-align: center;
+  font-size: 19px;
+  font-style: italic;
+  color: var(--ink-soft);
+  margin: 6px 0 18px;
+}
+
+.howto {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 22px;
+}
+
+.howto h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  letter-spacing: 1px;
+}
+
+.howto ol { margin: 0 0 12px; padding-left: 22px; font-size: 17px; line-height: 1.55; }
+.howto li { margin-bottom: 6px; }
+.howto li b { color: var(--spark); }
+.howto .controls { font-size: 15px; color: var(--ink-soft); line-height: 1.5; margin: 0; }
+
+/* ---- play screen ---- */
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.hud .stat { font-size: 17px; }
+.hud .stat b { font-size: 24px; }
+
+#timer { font-size: 30px; font-weight: bold; }
+#timer.low { color: var(--bad); }
+
+#misses { letter-spacing: 4px; font-size: 18px; color: var(--bad); }
+
+.chain {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+}
+
+.chip {
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: bold;
+  font-size: 17px;
+  letter-spacing: 1px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.chip small {
+  font-weight: normal;
+  font-size: 12px;
+  color: #f5c86e;
+  margin-left: 5px;
+}
+
+.chain .arrow { color: var(--ink-soft); font-size: 18px; }
+
+.prompt {
+  text-align: center;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.prompt .req {
+  display: inline-block;
+  background: var(--ink);
+  color: #fff;
+  width: 38px;
+  height: 38px;
+  line-height: 38px;
+  border-radius: 50%;
+  font-size: 24px;
+  font-weight: bold;
+  vertical-align: middle;
+}
+
+.prompt .spark {
+  display: inline-block;
+  background: var(--spark);
+  color: #fff;
+  width: 38px;
+  height: 38px;
+  line-height: 38px;
+  border-radius: 50%;
+  font-size: 24px;
+  font-weight: bold;
+  vertical-align: middle;
+}
+
+#current-word {
+  text-align: center;
+  font-size: 34px;
+  font-weight: bold;
+  letter-spacing: 6px;
+  min-height: 52px;
+  border-bottom: 3px solid var(--ink);
+  margin: 0 60px 12px;
+  text-transform: uppercase;
+}
+
+#current-word.empty {
+  color: var(--ink-soft);
+  font-size: 20px;
+  font-weight: normal;
+  letter-spacing: 1px;
+  font-style: italic;
+}
+
+.feedback {
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  min-height: 58px;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.feedback strong { display: block; font-size: 18px; }
+.feedback.good { background: var(--good-soft); color: var(--good); }
+.feedback.bad { background: var(--bad-soft); color: var(--bad); }
+.feedback.info { background: var(--info-soft); color: var(--ink); }
+
+#keyboard { margin-bottom: 12px; }
+.kb-row {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-bottom: 5px;
+}
+
+.kb-key {
+  width: 44px;
+  height: 48px;
+  font-size: 18px;
+  font-weight: bold;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+}
+
+.kb-key:hover { border-color: var(--ink); }
+.kb-key.kb-wide { width: 64px; }
+
+.kb-enter {
+  display: block;
+  margin: 8px auto 0;
+  padding: 10px 34px;
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  border-radius: 8px;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.rules-strip {
+  text-align: center;
+  font-size: 14px;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  line-height: 1.5;
+}
+
+#paused-note {
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--spark);
+  margin-top: 10px;
+}
+
+/* ---- round-end and results screens ---- */
+
+.center { text-align: center; }
+.center h2 { font-size: 30px; margin: 10px 0; }
+.big-score { font-size: 44px; font-weight: bold; color: var(--spark); margin: 8px 0; }
+.sub { font-size: 18px; color: var(--ink-soft); margin: 6px 0 18px; }
+
+.round-row {
+  display: flex;
+  justify-content: space-between;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 8px 4px;
+  font-size: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
