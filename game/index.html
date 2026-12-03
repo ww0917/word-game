@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sparkchain — a word-chain game with a spark</title>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>SPARK<span class="spark-word">CHAIN</span></h1>
+    <span id="best-line">No games yet — be the first chain!</span>
+    <button id="sound-btn" type="button">🔊 Sound on</button>
+  </header>
+
+  <main>
+    <!-- Title screen: the rules, the controls and the twist, all on one screen. -->
+    <section id="screen-title">
+      <p class="tagline">Chain words together — but every word must catch the spark.</p>
+      <div class="howto">
+        <h2>HOW TO PLAY</h2>
+        <ol>
+          <li>Each round starts with a <b>seed word</b>. Your next word must start with its <b>last letter</b>.</li>
+          <li>Every word must also contain the <b>spark letter</b> — the big orange letter. It changes after every word you play.</li>
+          <li>Longer words and rarer letters score more, and your chain multiplies the points: the longer the chain, the richer each word.</li>
+          <li>You have <b>60 seconds</b> and <b>3 rounds</b>. Three wrong guesses end a round early. Stuck? A new spark costs 5 points.</li>
+        </ol>
+        <p class="controls">Type letters or tap the on-screen keys · Enter submits · Backspace deletes · P pauses · M mutes · Only words in the game's list count.</p>
+      </div>
+      <button id="start-btn" class="big-btn" type="button">▶ START</button>
+    </section>
+
+    <!-- Play screen: HUD, chain, prompt, input, feedback, keyboard. -->
+    <section id="screen-play" hidden>
+      <div class="hud">
+        <span class="stat" id="round-label">Round 1 / 3</span>
+        <span class="stat"><b id="timer">60s</b></span>
+        <span class="stat">Score <b id="score">0</b></span>
+        <span class="stat" id="misses">···</span>
+        <button id="pause-btn" class="small-btn" type="button">⏸ Pause</button>
+      </div>
+      <div class="chain" id="chain"></div>
+      <p class="prompt">Next word starts with <span class="req" id="req-letter">E</span> and must contain spark <span class="spark" id="spark-letter">A</span></p>
+      <div id="current-word" class="empty">Type a word…</div>
+      <div class="feedback info" id="feedback"><strong>Welcome to Sparkchain!</strong><span>Press START and build the longest chain you can.</span></div>
+      <div id="keyboard"></div>
+      <div class="actions">
+        <button id="spark-btn" class="small-btn" type="button">✦ New spark (−5)</button>
+      </div>
+      <p class="rules-strip">Start with the last letter · Contain the spark letter · 3–8 letters · In the word list · 3 misses end the round</p>
+      <p id="paused-note" hidden>⏸ PAUSED — press P or Resume to continue</p>
+    </section>
+
+    <!-- Round-end screen: the round's score and its chain. -->
+    <section id="screen-round" hidden>
+      <div class="center">
+        <h2 id="round-title">Round 1 over</h2>
+        <p class="big-score" id="round-score">0 points</p>
+        <p class="sub" id="round-best">Best word so far.</p>
+        <button id="next-btn" class="big-btn" type="button">Start round 2 →</button>
+      </div>
+    </section>
+
+    <!-- Results screen: the whole game, summed up. -->
+    <section id="screen-results" hidden>
+      <div class="center">
+        <h2>Game over!</h2>
+        <p class="big-score" id="total-score">0 points</p>
+        <p class="sub" id="total-chain">Longest chain: 0 words</p>
+        <p class="sub" id="total-best">Best word.</p>
+        <div id="round-rows"></div>
+        <button id="again-btn" class="big-btn" type="button">↻ PLAY AGAIN</button>
+      </div>
+    </section>
+  </main>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
